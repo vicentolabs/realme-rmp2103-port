@@ -69,7 +69,7 @@ Esto es lo que he visto y probado en esta tablet con Cheip OS 0.6.42:
   hay una conexion WPA ni un emparejamiento real.
 - Camaras: la captura. Los sensores, el PHY CSI-2, seninf y CAMSV hacen
   probe y existen `/dev/video0` y `/dev/video1` (E120c); falta libcamera.
-- Audio.
+- Audio: la soundcard `mt6768-sound` registra con el codec mt6358 (3 dispositivos PCM de reproduccion y 4 de captura, E121), pero aun no hay salida de sonido. Los cuatro amps aw881xx en i2c6 leen chip ID 0x1806 y el driver mainline aw88166 espera 0x2066, asi que no enlazan.
 - Carga (SGM41510 y WT6670F).
 - Suspend.
 - Auto-rotacion real: los sensores van detras del sensor hub SCP de MediaTek,
@@ -84,7 +84,7 @@ Esto es lo que he visto y probado en esta tablet con Cheip OS 0.6.42:
 - [`devices/realme-rmp2103/progreso.md`](devices/realme-rmp2103/progreso.md):
   resumen por fases. Que intente, que paso, que fallo y que queda.
 - [`devices/realme-rmp2103/experimentos.md`](devices/realme-rmp2103/experimentos.md):
-  una fila por experimento, de E1 a E120c.
+  una fila por experimento, de E1 a E121.
 - [`devices/realme-rmp2103/reportes/`](devices/realme-rmp2103/reportes/):
   un informe por experimento desde E71.
 - [`devices/realme-rmp2103/device.json`](devices/realme-rmp2103/device.json):
@@ -95,7 +95,8 @@ watchdog y el rootfs en `cache`. E71 a E92 encendieron la pantalla y el
 brillo por DCS. E93 a E112 dejaron la shell en la GPU y el tactil fino. E116
 arreglo la pantalla negra (faltaba el brillo DCS en el parche 0004). E118 a
 E120c identificaron los dos sensores de camara y anadieron PHY, seninf y
-CAMSV.
+CAMSV. E121 anadio la soundcard de audio (AFE + mt6358) y probo los amps
+aw881xx.
 
 ## Fotos
 
@@ -163,7 +164,7 @@ El tarball de ese commit tiene sha512
 | `devices/realme-rmp2103/` | Espejo de la carpeta del port que va en la pull request |
 | `devices/realme-rmp2103/README.md` | README del port (en ingles) con estado e instalacion |
 | `devices/realme-rmp2103/progreso.md` | Resumen por fases |
-| `devices/realme-rmp2103/experimentos.md` | Una fila por experimento, de E1 a E120c |
+| `devices/realme-rmp2103/experimentos.md` | Una fila por experimento, de E1 a E121 |
 | `devices/realme-rmp2103/reportes/` | Un informe por experimento desde E71 |
 | `devices/realme-rmp2103/kernel/` | Parches 0001 a 0012, config y `config-additions` |
 | `devices/realme-rmp2103/evidencias/` | Fotos de la tablet con sus hashes |

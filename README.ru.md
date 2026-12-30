@@ -68,7 +68,7 @@
   логах нет настоящего WPA-подключения и реального сопряжения.
 - Камеры: съёмка. Датчики, PHY CSI-2, seninf и CAMSV проходят probe,
   есть `/dev/video0` и `/dev/video1` (E120c); не хватает libcamera.
-- Звук.
+- Звук: звуковая карта `mt6768-sound` регистрируется с кодеком mt6358 (3 устройства PCM воспроизведения и 4 записи, E121), но звука пока нет. Четыре усилителя aw881xx на i2c6 читают chip ID 0x1806, а mainline-драйвер aw88166 ждёт 0x2066, поэтому они не привязываются.
 - Зарядка (SGM41510 и WT6670F).
 - Suspend.
 - Настоящее авто-вращение: датчики находятся за sensor hub SCP от MediaTek,
@@ -83,7 +83,7 @@
 - [`devices/realme-rmp2103/progreso.md`](devices/realme-rmp2103/progreso.md):
   сводка по этапам. Что я пробовал, что произошло, что не вышло и что осталось.
 - [`devices/realme-rmp2103/experimentos.md`](devices/realme-rmp2103/experimentos.md):
-  по строке на эксперимент, от E1 до E120c.
+  по строке на эксперимент, от E1 до E121.
 - [`devices/realme-rmp2103/reportes/`](devices/realme-rmp2103/reportes/):
   по отчёту на эксперимент начиная с E71.
 - [`devices/realme-rmp2103/device.json`](devices/realme-rmp2103/device.json):
@@ -93,7 +93,8 @@
 E71-E92 включили экран и DCS-подсветку. E93-E112 вывели оболочку на GPU и
 настроили тачскрин. E116 исправил чёрный экран (в патче 0004 не было
 DCS-подсветки). E118-E120c нашли два датчика камер и добавили PHY, seninf
-и CAMSV.
+и CAMSV. E121 добавил звуковую карту (AFE + mt6358) и проверил усилители
+aw881xx.
 
 ## Фотографии
 
@@ -159,7 +160,7 @@ fastboot reboot
 | `devices/realme-rmp2103/` | Зеркало папки устройства, которая идёт в pull request |
 | `devices/realme-rmp2103/README.md` | README устройства, статус и установка |
 | `devices/realme-rmp2103/progreso.md` | Сводка по этапам |
-| `devices/realme-rmp2103/experimentos.md` | По строке на эксперимент, E1-E120c |
+| `devices/realme-rmp2103/experimentos.md` | По строке на эксперимент, E1-E121 |
 | `devices/realme-rmp2103/reportes/` | По отчёту на эксперимент начиная с E71 |
 | `devices/realme-rmp2103/kernel/` | Патчи 0001-0012, config и `config-additions` |
 | `devices/realme-rmp2103/evidencias/` | Фото планшета с их хэшами |

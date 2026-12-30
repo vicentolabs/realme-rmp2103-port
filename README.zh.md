@@ -67,7 +67,7 @@ postmarketOS 的 codename 是 `realme-rmp2103`；12 月 30 日我没能用
   配对。
 - 摄像头：拍照。传感器、CSI-2 PHY、seninf 和 CAMSV 都能 probe，
   `/dev/video0` 和 `/dev/video1` 存在（E120c）；缺 libcamera。
-- 音频。
+- 音频：声卡 `mt6768-sound` 已用 mt6358 codec 注册（3 个播放和 4 个采集 PCM 设备，E121），但还没有声音输出。i2c6 上的四个 aw881xx 功放读出芯片 ID 0x1806，主线 aw88166 驱动要求 0x2066，所以无法绑定。
 - 充电（SGM41510 和 WT6670F）。
 - 休眠。
 - 真正的自动旋转：传感器在 MediaTek SCP sensor hub 后面，有专有固件，
@@ -81,7 +81,7 @@ postmarketOS 的 codename 是 `realme-rmp2103`；12 月 30 日我没能用
 - [`devices/realme-rmp2103/progreso.md`](devices/realme-rmp2103/progreso.md)：
   按阶段总结。我试了什么、发生了什么、什么失败了、还剩下什么。
 - [`devices/realme-rmp2103/experimentos.md`](devices/realme-rmp2103/experimentos.md)：
-  每个实验一行，从 E1 到 E120c。
+  每个实验一行，从 E1 到 E121。
 - [`devices/realme-rmp2103/reportes/`](devices/realme-rmp2103/reportes/)：
   从 E71 开始每个实验一份报告。
 - [`devices/realme-rmp2103/device.json`](devices/realme-rmp2103/device.json)：
@@ -90,7 +90,8 @@ postmarketOS 的 codename 是 `realme-rmp2103`；12 月 30 日我没能用
 简单说：E1 到 E36 完成了启动、控制台、eMMC、watchdog 和 `cache` 里的
 rootfs。E71 到 E92 点亮了屏幕和 DCS 亮度。E93 到 E112 让 shell 跑在 GPU 上，
 并把触摸调好。E116 修好了黑屏（补丁 0004 缺少 DCS 亮度）。E118 到 E120c
-找到了两个摄像头传感器，并加入了 PHY、seninf 和 CAMSV。
+找到了两个摄像头传感器，并加入了 PHY、seninf 和 CAMSV。E121 加入了音频
+声卡（AFE + mt6358），并探测了 aw881xx 功放。
 
 ## 照片
 
@@ -153,7 +154,7 @@ fastboot reboot
 | `devices/realme-rmp2103/` | pull request 里设备文件夹的镜像 |
 | `devices/realme-rmp2103/README.md` | 设备 README，含状态和安装 |
 | `devices/realme-rmp2103/progreso.md` | 按阶段总结 |
-| `devices/realme-rmp2103/experimentos.md` | 每个实验一行，E1 到 E120c |
+| `devices/realme-rmp2103/experimentos.md` | 每个实验一行，E1 到 E121 |
 | `devices/realme-rmp2103/reportes/` | 从 E71 开始每个实验一份报告 |
 | `devices/realme-rmp2103/kernel/` | 补丁 0001 到 0012、config 和 `config-additions` |
 | `devices/realme-rmp2103/evidencias/` | 平板照片和它们的哈希 |

@@ -69,7 +69,7 @@ This is what I saw and tested on this tablet with Cheip OS 0.6.42:
   real WPA connection and no real pairing.
 - Cameras: capture. Both sensors, the CSI-2 PHY, seninf and CAMSV probe
   and `/dev/video0` and `/dev/video1` exist (E120c); libcamera is missing.
-- Audio.
+- Audio: the soundcard `mt6768-sound` registers with the mt6358 codec (3 playback and 4 capture PCM devices, E121), but there is no sound output yet. The four aw881xx amps on i2c6 read chip ID 0x1806 and mainline aw88166 expects 0x2066, so they do not bind.
 - Charging (SGM41510 and WT6670F).
 - Suspend.
 - Real auto-rotation: the sensors sit behind the MediaTek SCP sensor hub,
@@ -84,7 +84,7 @@ This is what I saw and tested on this tablet with Cheip OS 0.6.42:
 - [`devices/realme-rmp2103/progreso.md`](devices/realme-rmp2103/progreso.md):
   summary by phases. What I tried, what happened, what failed and what is left.
 - [`devices/realme-rmp2103/experimentos.md`](devices/realme-rmp2103/experimentos.md):
-  one row per experiment, from E1 to E120c.
+  one row per experiment, from E1 to E121.
 - [`devices/realme-rmp2103/reportes/`](devices/realme-rmp2103/reportes/):
   one report per experiment from E71.
 - [`devices/realme-rmp2103/device.json`](devices/realme-rmp2103/device.json):
@@ -94,7 +94,8 @@ In short: E1 to E36 brought boot, console, eMMC, watchdog and the rootfs in
 `cache`. E71 to E92 turned on the display and the DCS backlight. E93 to E112
 put the shell on the GPU and made touch work well. E116 fixed the black screen
 (the DCS backlight was missing in patch 0004). E118 to E120c found the two
-camera sensors and added PHY, seninf and CAMSV.
+camera sensors and added PHY, seninf and CAMSV. E121 added the audio
+soundcard (AFE + mt6358) and probed the aw881xx amps.
 
 ## Photos
 
@@ -160,7 +161,7 @@ Details are in
 | `devices/realme-rmp2103/` | Mirror of the device folder that goes in the pull request |
 | `devices/realme-rmp2103/README.md` | Device README with status and install |
 | `devices/realme-rmp2103/progreso.md` | Summary by phases |
-| `devices/realme-rmp2103/experimentos.md` | One row per experiment, E1 to E120c |
+| `devices/realme-rmp2103/experimentos.md` | One row per experiment, E1 to E121 |
 | `devices/realme-rmp2103/reportes/` | One report per experiment from E71 |
 | `devices/realme-rmp2103/kernel/` | Patches 0001 to 0012, config and `config-additions` |
 | `devices/realme-rmp2103/evidencias/` | Tablet photos with their hashes |
