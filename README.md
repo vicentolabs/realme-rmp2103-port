@@ -1,138 +1,136 @@
-# Cheip OS en mi realme Pad RMP2103
+[English](README.md) | [Español](README.es.md) | [中文](README.zh.md) | [Русский](README.ru.md)
 
-Tengo Cheip OS funcionando en mi realme Pad RMP2103 (MediaTek MT6768). Este
-repositorio es el cuaderno de trabajo del port: el resumen, el registro de
-progreso, los parches de kernel, el DTS, los scripts, los informes, las fotos
-y la carpeta `devices/realme-rmp2103/`, que es lo que mando a la pull request
-de Cheip OS.
+# Cheip OS on my realme Pad RMP2103
 
-- Repo oficial: https://github.com/cheipstudio-cmyk/cheip-os
-- Mi fork: https://github.com/vicentolabs/cheip-os, rama `realme-rmp2103-port`
-- Pull request abierta (E120a-c): https://github.com/cheipstudio-cmyk/cheip-os/pull/538
-- Pull request anterior, ya mergeada (E1-E119): https://github.com/cheipstudio-cmyk/cheip-os/pull/325
-- Mantenedor: vicentolabs
+I have Cheip OS running on my realme Pad RMP2103 (MediaTek MT6768). This
+repository is my work notebook for the port: the summary, the progress log,
+the kernel patches, the DTS, the scripts, the reports, the photos and the
+folder `devices/realme-rmp2103/`, which is what I send to the Cheip OS pull
+request.
 
-Cada vez que publico un avance en la pull request actualizo también
-`devices/realme-rmp2103/` en este repositorio.
+- Official repository: https://github.com/cheipstudio-cmyk/cheip-os
+- My fork: https://github.com/vicentolabs/cheip-os, branch `realme-rmp2103-port`
+- Open pull request (E120a-c): https://github.com/cheipstudio-cmyk/cheip-os/pull/538
+- Previous pull request, already merged (E1-E119): https://github.com/cheipstudio-cmyk/cheip-os/pull/325
+- Maintainer: vicentolabs
 
-## La tablet
+Every time I publish progress in the pull request, I also update
+`devices/realme-rmp2103/` in this repository.
+
+## The tablet
 
 | | |
 |---|---|
-| Modelo | realme Pad RMP2103 (LTE) |
-| Producto | RMP2103EEA (Europa, EUEX) |
-| Nombre de dispositivo | RE54C1L1 |
-| SoC | MediaTek MT8786V/CA, plataforma MT6768 |
-| CPU y GPU | 2x Cortex-A75 + 6x Cortex-A55 / Mali-G52 MC2 con Panfrost |
-| RAM y almacenamiento | 4 GB / 64 GB eMMC |
-| Pantalla | 10,4 pulgadas, 1200 x 2000 a 60 Hz |
-| Panel | Himax HX83 (`hx83_hdp_dsi_vdo_txd`), modo video |
-| Tactil | Himax HX83102E en SPI2 |
-| Cargador y USB PD | SGM41510 en i2c5 0x6b, WT6670F en i2c7 0x37 |
+| Model | realme Pad RMP2103 (LTE) |
+| Product | RMP2103EEA (Europe, EUEX) |
+| Device name | RE54C1L1 |
+| SoC | MediaTek MT8786V/CA, MT6768 platform |
+| CPU and GPU | 2x Cortex-A75 + 6x Cortex-A55 / Mali-G52 MC2 with Panfrost |
+| RAM and storage | 4 GB / 64 GB eMMC |
+| Screen | 10.4 inch, 1200 x 2000 at 60 Hz |
+| Panel | Himax HX83 (`hx83_hdp_dsi_vdo_txd`), video mode |
+| Touch | Himax HX83102E on SPI2 |
+| Charger and USB PD | SGM41510 on i2c5 0x6b, WT6670F on i2c7 0x37 |
 | PMIC | mt6358 |
-| Wi-Fi y Bluetooth | MediaTek MT6631 |
-| Sistema de origen | Android 11, compilacion `RMP2103_11_A.18`, kernel 4.14.186 |
-| Cargador de arranque | Desbloqueado, con Magisk v31.1 en un `boot` parcheado |
+| Wi-Fi and Bluetooth | MediaTek MT6631 |
+| Original system | Android 11, build `RMP2103_11_A.18`, kernel 4.14.186 |
+| Bootloader | Unlocked, with Magisk v31.1 on a patched `boot` |
 
-Los datos los leí de la tablet con root y adb el 13 y el 14 de diciembre.
-El codename de postmarketOS es `realme-rmp2103`; el 30 de diciembre no pude
-confirmarlo con `adb shell getprop ro.product.device` porque la tablet no
-estaba conectada.
+I read these values from the tablet with root and adb on 13 and 14 December.
+The postmarketOS codename is `realme-rmp2103`; on 30 December I could not
+confirm it with `adb shell getprop ro.product.device` because the tablet was
+not connected.
 
-## Que funciona
+## What works
 
-Esto es lo que he visto y probado en esta tablet con Cheip OS 0.6.42:
+This is what I saw and tested on this tablet with Cheip OS 0.6.42:
 
-- Arranque: kernel mainline Linux 7.4.0-rc6-next en la particion `boot`,
-  arrancado directo por `lk`, sin lk2nd.
-- Pantalla Himax HX83 a 1200x2000 y 60 Hz.
-- Brillo por DCS del panel (0x51 y 0x52) con la LUT de Android 11, y las
-  secuencias stock de apagado y encendido.
-- Shell cheip-shell 0.6.42 con `linuxkms-femtovg` en la GPU, CPU en
-  `performance` y GPU fija a 950 MHz.
-- Tactil con los dos ejes invertidos en el DTS (`touchscreen-inverted-x` y
+- Boot: mainline Linux kernel 7.4.0-rc6-next in the `boot` partition, started
+  directly by `lk`, without lk2nd.
+- Display: Himax HX83 panel at 1200x2000 and 60 Hz.
+- Backlight: panel DCS commands 0x51 and 0x52 with the Android 11 LUT, plus
+  the stock off and on sequences.
+- Shell: cheip-shell 0.6.42 with `linuxkms-femtovg` on the GPU, CPU in
+  `performance` and GPU fixed at 950 MHz.
+- Touch: both axes inverted in the DTS (`touchscreen-inverted-x` and
   `touchscreen-inverted-y`).
-- Teclas de volumen y encendido por evdev.
-- Rotacion horizontal por defecto con un acelerometro IIO simulado a 90
-  grados; el interruptor "Auto-rotate screen" sirve como cambio manual.
-- Red USB: gadget ACM y ECM por configfs, ping por IPv6 link-local y SSH
-  hasta Dropbear.
+- Volume and power keys through evdev.
+- Landscape by default with a simulated IIO accelerometer fixed at 90 degrees;
+  the "Auto-rotate screen" switch works as a manual change.
+- USB networking: ACM and ECM gadget over configfs, ping over IPv6 link-local
+  and SSH to Dropbear.
 
-## Que falta
+## What is missing
 
-- Wi-Fi y Bluetooth (MT6631): los drivers vendor, NetworkManager 1.58.1 y
-  BlueZ 5.88 funcionan y di Wi-Fi y Bluetooth por buenos, pero en los logs no
-  hay una conexion WPA ni un emparejamiento real.
-- Camaras: los sensores hi846 (trasera, i2c2) y gc08a3 (frontal, i2c4) hacen
-  probe; el PHY CSI-2 (E120a), seninf (E120b) y CAMSV (E120c) estan
-  anadidos. El boot E120c esta compilado y sin flashear. Falta libcamera para
-  capturar.
+- Wi-Fi and Bluetooth (MT6631): the vendor drivers, NetworkManager 1.58.1 and
+  BlueZ 5.88 work and I reported Wi-Fi and Bluetooth OK, but the logs show no
+  real WPA connection and no real pairing.
+- Cameras: sensors hi846 (rear, i2c2) and gc08a3 (front, i2c4) probe; the
+  CSI-2 PHY (E120a), seninf (E120b) and CAMSV (E120c) are added. The E120c
+  boot is built and not flashed yet. libcamera is missing for capture.
 - Audio.
-- Carga (SGM41510 y WT6670F).
+- Charging (SGM41510 and WT6670F).
 - Suspend.
-- Auto-rotacion real: los sensores van detras del sensor hub SCP de MediaTek,
-  con firmware propietario y sin driver mainline.
-- Page flip asincrono del shell (E113): sin confirmar.
-- Instalacion estandar de `install.json` con la imagen de sistema, sin probar
-  de principio a fin.
-- Huella dactilar: esta tablet no tiene lector.
+- Real auto-rotation: the sensors sit behind the MediaTek SCP sensor hub,
+  with proprietary firmware and no mainline driver.
+- Asynchronous page flip in the shell (E113): not confirmed.
+- Standard install from `install.json` with the system image, not tested end
+  to end.
+- Fingerprint: this tablet has no reader.
 
-## Registro de progreso
+## Progress log
 
 - [`devices/realme-rmp2103/progreso.md`](devices/realme-rmp2103/progreso.md):
-  resumen por fases. Que intente, que paso, que fallo y que queda.
+  summary by phases. What I tried, what happened, what failed and what is left.
 - [`devices/realme-rmp2103/experimentos.md`](devices/realme-rmp2103/experimentos.md):
-  una fila por experimento, de E1 a E120c.
+  one row per experiment, from E1 to E120c.
 - [`devices/realme-rmp2103/reportes/`](devices/realme-rmp2103/reportes/):
-  un informe por experimento desde E71.
+  one report per experiment from E71.
 - [`devices/realme-rmp2103/device.json`](devices/realme-rmp2103/device.json):
-  ficha del dispositivo con `works` y `missing`.
+  device card with `works` and `missing`.
 
-En pocas palabras: E1 a E36 dieron el arranque, la consola, el eMMC, el
-watchdog y el rootfs en `cache`. E71 a E92 encendieron la pantalla y el
-brillo por DCS. E93 a E112 dejaron la shell en la GPU y el tactil fino. E116
-arreglo la pantalla negra (faltaba el brillo DCS en el parche 0004). E118 a
-E120c identificaron los dos sensores de camara y anadieron PHY, seninf y
-CAMSV.
+In short: E1 to E36 brought boot, console, eMMC, watchdog and the rootfs in
+`cache`. E71 to E92 turned on the display and the DCS backlight. E93 to E112
+put the shell on the GPU and made touch work well. E116 fixed the black screen
+(the DCS backlight was missing in patch 0004). E118 to E120c found the two
+camera sensors and added PHY, seninf and CAMSV.
 
-## Fotos
+## Photos
 
-![Consola de arranque del kernel en la tablet](devices/realme-rmp2103/evidencias/2026-12-27-consola-arranque.jpg)
+![Kernel boot console on the tablet](devices/realme-rmp2103/evidencias/2026-12-27-consola-arranque.jpg)
 
-Consola de arranque del kernel mainline en la tablet (27 de diciembre).
+Mainline kernel boot console on the tablet (27 December).
 
-![Pantalla de bienvenida de Cheip OS](devices/realme-rmp2103/evidencias/2026-12-28-cheip-os-bienvenida.jpg)
+![Cheip OS welcome screen](devices/realme-rmp2103/evidencias/2026-12-28-cheip-os-bienvenida.jpg)
 
-Pantalla de bienvenida de Cheip OS en vertical, 1200x2000 (28 de diciembre).
+Cheip OS welcome screen in portrait, 1200x2000 (28 December).
 
-![Consola de arranque de Linux](devices/realme-rmp2103/evidencias/2026-12-28-consola-arranque-linux.jpg)
+![Linux boot console](devices/realme-rmp2103/evidencias/2026-12-28-consola-arranque-linux.jpg)
 
-Consola de arranque de Linux en el panel, con el cable USB-C conectado
-(28 de diciembre).
+Linux boot console on the panel, with the USB-C cable connected (28 December).
 
-Las copias estan giradas para que el texto se lea derecho. Los originales no
-se tocaron. Los hashes y el detalle estan en
+The copies are rotated so the text reads upright. The originals were not
+changed. The hashes and details are in
 [`devices/realme-rmp2103/evidencias/README.md`](devices/realme-rmp2103/evidencias/README.md).
 
-## Instalar
+## Install
 
-Estos son los pasos que ejecute en mi tablet. Antes de empezar, guarda en un
-sitio seguro las imagenes stock de `boot` y `cache`: se sobrescriben y sin
-ellas no hay vuelta a Android. Riesgo: si flasheas mal o con una imagen que
-`lk` no acepta, la tablet no arranca hasta que vuelvas a escribir el `boot` de
-fabrica por fastboot. Esta tablet no tiene lk2nd.
+These are the steps I ran on my tablet. Before you start, keep the stock
+`boot` and `cache` images safe: they are overwritten and without them there is
+no way back to Android. Risk: if you flash a wrong image or one that `lk`
+does not accept, the tablet will not boot until you write the stock `boot`
+again with fastboot. This tablet has no lk2nd.
 
-1. Desbloquear el cargador de arranque y guardar las imagenes stock `boot` y
-   `cache`.
+1. Unlock the bootloader and save the stock `boot` and `cache` images.
 2. `adb reboot bootloader`
 3. `fastboot flash boot boot.img`
 4. `fastboot flash cache cache.img`
-   En mis pruebas era una imagen ext4 de 400 MB con el rootfs Alpine/Cheip
-   aarch64 y cheip-shell, construida en local. El workflow "Port images" de
-   la nube todavia no construye los paquetes aarch64 de Cheip.
+   In my tests this was a 400 MB ext4 image with the Alpine/Cheip aarch64
+   rootfs and cheip-shell, built locally. The "Port images" workflow in the
+   cloud does not build the aarch64 Cheip packages yet.
 5. `fastboot reboot`
 
-Para volver a Android, flashea las imagenes stock:
+To go back to Android, flash the stock images:
 
 ```sh
 fastboot flash boot stock-boot.img
@@ -140,34 +138,34 @@ fastboot flash cache stock-cache.img
 fastboot reboot
 ```
 
-La instalacion en `userdata` de `install.json`
-(`fastboot flash userdata realme-rmp2103.img`) no esta probada de principio a
-fin. La dejo como instalacion estandar para mas adelante.
+The `userdata` install in `install.json`
+(`fastboot flash userdata realme-rmp2103.img`) is not tested end to end. I
+keep it as the standard install for later.
 
 ## Kernel
 
-Kernel mainline de https://github.com/mt6768-mainline/linux, fijado al commit
-`3691632d783d102dda1b201378ad84b2cc276d45` (rama `cleanup`, 7.4.0-rc6).
-El tarball de ese commit tiene sha512
+Mainline kernel from https://github.com/mt6768-mainline/linux, pinned to
+commit `3691632d783d102dda1b201378ad84b2cc276d45` (branch `cleanup`, 7.4.0-rc6).
+The tarball of that commit has sha512
 `b741a3ff56b45f6f818be7f0cacab50f20dd3ffe637d6392731094dab06b212173dad337a65d11100b318df564b014deca024327fc5e9a43c6cbc037f74dad54`.
-`build.sh` lo verifica antes de compilar y la imagen de arranque se llama
-`boot.img`. El detalle esta en
+`build.sh` checks it before building and the boot image is called `boot.img`.
+Details are in
 [`devices/realme-rmp2103/kernel/README.md`](devices/realme-rmp2103/kernel/README.md).
 
-## Estructura
+## Layout
 
-| Ruta | Contenido |
+| Path | Content |
 |---|---|
-| `devices/realme-rmp2103/` | Espejo de la carpeta del port que va en la pull request |
-| `devices/realme-rmp2103/README.md` | README del port (en ingles) con estado e instalacion |
-| `devices/realme-rmp2103/progreso.md` | Resumen por fases |
-| `devices/realme-rmp2103/experimentos.md` | Una fila por experimento, de E1 a E120c |
-| `devices/realme-rmp2103/reportes/` | Un informe por experimento desde E71 |
-| `devices/realme-rmp2103/kernel/` | Parches 0001 a 0012, config y `config-additions` |
-| `devices/realme-rmp2103/evidencias/` | Fotos de la tablet con sus hashes |
-| `devices/realme-rmp2103/device.json` | Ficha del dispositivo |
-| `devices/realme-rmp2103/install.json` | Pasos para el instalador web |
+| `devices/realme-rmp2103/` | Mirror of the device folder that goes in the pull request |
+| `devices/realme-rmp2103/README.md` | Device README with status and install |
+| `devices/realme-rmp2103/progreso.md` | Summary by phases |
+| `devices/realme-rmp2103/experimentos.md` | One row per experiment, E1 to E120c |
+| `devices/realme-rmp2103/reportes/` | One report per experiment from E71 |
+| `devices/realme-rmp2103/kernel/` | Patches 0001 to 0012, config and `config-additions` |
+| `devices/realme-rmp2103/evidencias/` | Tablet photos with their hashes |
+| `devices/realme-rmp2103/device.json` | Device card |
+| `devices/realme-rmp2103/install.json` | Steps for the web installer |
 
-## Licencia
+## License
 
-GPL-3.0-or-later, la misma de Cheip OS. Ver [`LICENSE`](LICENSE).
+GPL-3.0-or-later, the same as Cheip OS. See [`LICENSE`](LICENSE).
