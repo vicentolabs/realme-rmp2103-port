@@ -58,15 +58,16 @@
   переключатель "Auto-rotate screen" работает как ручное переключение.
 - USB-сеть: gadget ACM и ECM через configfs, ping по IPv6 link-local и
   SSH до Dropbear.
+- Проверка камер: оба датчика, PHY CSI-2, seninf и CAMSV проходят probe
+  (E120c); есть `/dev/media0`, `/dev/video0` и `/dev/video1`.
 
 ## Чего не хватает
 
 - Wi-Fi и Bluetooth (MT6631): вендорские драйверы, NetworkManager 1.58.1 и
   BlueZ 5.88 работают, и я сказал, что Wi-Fi и Bluetooth в порядке, но в
   логах нет настоящего WPA-подключения и реального сопряжения.
-- Камеры: датчики hi846 (задняя, i2c2) и gc08a3 (передняя, i2c4) проходят
-  probe; PHY CSI-2 (E120a), seninf (E120b) и CAMSV (E120c) добавлены.
-  Boot E120c собран и ещё не прошит. Для съёмки не хватает libcamera.
+- Камеры: съёмка. Датчики, PHY CSI-2, seninf и CAMSV проходят probe,
+  есть `/dev/video0` и `/dev/video1` (E120c); не хватает libcamera.
 - Звук.
 - Зарядка (SGM41510 и WT6670F).
 - Suspend.

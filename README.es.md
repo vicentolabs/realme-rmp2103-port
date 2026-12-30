@@ -59,16 +59,16 @@ Esto es lo que he visto y probado en esta tablet con Cheip OS 0.6.42:
   grados; el interruptor "Auto-rotate screen" sirve como cambio manual.
 - Red USB: gadget ACM y ECM por configfs, ping por IPv6 link-local y SSH
   hasta Dropbear.
+- Probe de camaras: los dos sensores, los PHY CSI-2, seninf y CAMSV hacen
+  probe (E120c); existen `/dev/media0`, `/dev/video0` y `/dev/video1`.
 
 ## Que falta
 
 - Wi-Fi y Bluetooth (MT6631): los drivers vendor, NetworkManager 1.58.1 y
   BlueZ 5.88 funcionan y di Wi-Fi y Bluetooth por buenos, pero en los logs no
   hay una conexion WPA ni un emparejamiento real.
-- Camaras: los sensores hi846 (trasera, i2c2) y gc08a3 (frontal, i2c4) hacen
-  probe; el PHY CSI-2 (E120a), seninf (E120b) y CAMSV (E120c) estan
-  anadidos. El boot E120c esta compilado y sin flashear. Falta libcamera para
-  capturar.
+- Camaras: la captura. Los sensores, el PHY CSI-2, seninf y CAMSV hacen
+  probe y existen `/dev/video0` y `/dev/video1` (E120c); falta libcamera.
 - Audio.
 - Carga (SGM41510 y WT6670F).
 - Suspend.

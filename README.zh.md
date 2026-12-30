@@ -57,15 +57,16 @@ postmarketOS 的 codename 是 `realme-rmp2103`；12 月 30 日我没能用
   开关作为手动切换。
 - USB 网络：configfs 上的 ACM 和 ECM gadget，IPv6 link-local ping 通，
   SSH 能到 Dropbear。
+- 摄像头探测：两个传感器、CSI-2 PHY、seninf 和 CAMSV 都能 probe（E120c）；
+  `/dev/media0`、`/dev/video0` 和 `/dev/video1` 存在。
 
 ## 还缺的功能
 
 - Wi-Fi 和蓝牙（MT6631）：厂商驱动、NetworkManager 1.58.1 和 BlueZ 5.88
   都能工作，我也说过 Wi-Fi 和蓝牙没问题，但日志里没有真正的 WPA 连接和
   配对。
-- 摄像头：传感器 hi846（后置，i2c2）和 gc08a3（前置，i2c4）能 probe；
-  CSI-2 PHY（E120a）、seninf（E120b）和 CAMSV（E120c）已加入。E120c 的
-  boot 已编译，还没刷入。缺 libcamera 来拍照。
+- 摄像头：拍照。传感器、CSI-2 PHY、seninf 和 CAMSV 都能 probe，
+  `/dev/video0` 和 `/dev/video1` 存在（E120c）；缺 libcamera。
 - 音频。
 - 充电（SGM41510 和 WT6670F）。
 - 休眠。

@@ -59,15 +59,16 @@ This is what I saw and tested on this tablet with Cheip OS 0.6.42:
   the "Auto-rotate screen" switch works as a manual change.
 - USB networking: ACM and ECM gadget over configfs, ping over IPv6 link-local
   and SSH to Dropbear.
+- Camera probe: both sensors, the CSI-2 PHYs, seninf and CAMSV probe (E120c);
+  `/dev/media0`, `/dev/video0` and `/dev/video1` exist.
 
 ## What is missing
 
 - Wi-Fi and Bluetooth (MT6631): the vendor drivers, NetworkManager 1.58.1 and
   BlueZ 5.88 work and I reported Wi-Fi and Bluetooth OK, but the logs show no
   real WPA connection and no real pairing.
-- Cameras: sensors hi846 (rear, i2c2) and gc08a3 (front, i2c4) probe; the
-  CSI-2 PHY (E120a), seninf (E120b) and CAMSV (E120c) are added. The E120c
-  boot is built and not flashed yet. libcamera is missing for capture.
+- Cameras: capture. Both sensors, the CSI-2 PHY, seninf and CAMSV probe
+  and `/dev/video0` and `/dev/video1` exist (E120c); libcamera is missing.
 - Audio.
 - Charging (SGM41510 and WT6670F).
 - Suspend.
